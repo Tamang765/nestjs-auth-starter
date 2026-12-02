@@ -1,0 +1,42 @@
+{
+  "name": "nest-node-auth-starter",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.13.0 <27"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "dev": "tsc-watch -p tsconfig.build.json --onSuccess \"node --env-file-if-exists=.env dist/main.js\"",
+    "migration:run": "node --env-file-if-exists=.env node_modules/typeorm/cli.js migration:run -d dist/database/data-source.js",
+    "lint": "eslint src test && tsc --noEmit",
+    "test": "node --env-file-if-exists=.env --loader ts-node/esm --test test/*.test.ts",
+    "pretest": "npm run build",
+    "premigration:run": "npm run build"
+  },
+  "dependencies": {
+    "@nestjs/common": "12.6.3",
+    "@nestjs/core": "12.6.3",
+    "@nestjs/jwt": "12.0.5",
+    "@nestjs/observe": "0.3.30",
+    "@nestjs/platform-node": "12.6.3",
+    "@nestjs/typeorm": "12.0.3",
+    "argon2": "0.45.2",
+    "class-transformer": "0.5.1",
+    "class-validator": "0.15.1",
+    "pg": "8.23.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "typeorm": "0.3.31"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "eslint": "9.39.5",
+    "ts-node": "10.9.2",
+    "tsc-watch": "7.2.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "type": "module"
+}
